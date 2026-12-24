@@ -301,15 +301,6 @@
         padding: 8px 18px;
         margin-bottom: 20px;
       }
-      .espejo {
-        font-size: 6rem;
-        width: 180px;
-        height: 180px;
-        border-radius: 50%;
-        cursor: pointer;
-        border: 6px double #e8b04b;
-        background: radial-gradient(circle at 35% 30%, #fff, #ffc9e3);
-      }
       .resultado {
         min-height: 3.6em;
         font:
@@ -318,15 +309,297 @@
           serif;
         color: #c2257a;
       }
+      .pista {
+        text-align: center;
+        color: #8a2463;
+      }
+      .sobre {
+        position: relative;
+        display: block;
+        width: min(440px, 100%);
+        aspect-ratio: 3 / 2;
+        margin: 30px auto 10px;
+        border: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        background: linear-gradient(160deg, #ffd3e8, #ff9ecb);
+        box-shadow: 0 20px 45px rgba(150, 30, 90, 0.35);
+        animation: flotar 3s ease-in-out infinite;
+      }
+      .solapa {
+        position: absolute;
+        inset: 0 0 42% 0;
+        background: #ffb9da;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transition: transform 0.6s;
+        transform-origin: top;
+      }
+      .lacre {
+        position: absolute;
+        top: 46%;
+        left: 50%;
+        translate: -50% -50%;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        color: #fff;
+        background: radial-gradient(circle at 35% 30%, #ff6fae, #a5145f);
+      }
+      .para {
+        position: absolute;
+        bottom: 10%;
+        width: 100%;
+        left: 0;
+        font:
+          700 1.9rem "Dancing Script",
+          cursive;
+        color: #8a2463;
+      }
+      .sobre.abierto .solapa {
+        transform: scaleY(-0.2);
+      }
+      .marco {
+        display: grid;
+        place-items: center;
+        width: min(270px, 90%);
+        aspect-ratio: 3 / 4;
+        margin: 10px auto;
+        padding: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 14px ridge #e8b04b;
+        background: linear-gradient(
+          120deg,
+          #e9f6ff 30%,
+          #fff 45%,
+          #f3dcff 60%,
+          #dff1ff
+        );
+        background-size: 250% 100%;
+        animation: brillo 4s linear infinite;
+        box-shadow: 0 0 40px #ffd97a;
+      }
+      .reflejo {
+        font:
+          italic 600 1.3rem/1.5 "Playfair Display",
+          Georgia,
+          serif;
+        color: #a3206a;
+      }
+      .frasco {
+        display: block;
+        margin: 10px auto;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      .tapa {
+        display: block;
+        width: 110px;
+        height: 28px;
+        margin: 0 auto;
+        border-radius: 8px;
+        background: linear-gradient(#ffd97a, #c8902c);
+      }
+      .vidrio {
+        display: flex;
+        flex-wrap: wrap-reverse;
+        align-content: flex-start;
+        justify-content: center;
+        gap: 4px;
+        width: 190px;
+        height: 210px;
+        padding: 16px;
+        border: 4px solid #b8a4e0;
+        border-radius: 34px 34px 46px 46px;
+        background: rgba(214, 235, 255, 0.45);
+        color: #e0368c;
+        font-size: 1.9rem;
+        line-height: 1.1;
+      }
+      .frasco.agitar {
+        animation: agitar 0.5s;
+      }
+      .papelito {
+        max-width: 420px;
+        margin: 16px auto 0;
+        padding: 22px;
+        background: #fff6c9;
+        color: #7a2545;
+        font:
+          700 1.45rem/1.5 "Dancing Script",
+          cursive;
+        rotate: -1.5deg;
+        box-shadow: 0 10px 22px rgba(120, 40, 80, 0.2);
+      }
+      .barra {
+        height: 12px;
+        border-radius: 9px;
+        background: #f3d9ea;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      .barra span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #e8b04b, #e0368c);
+        transition: width 0.5s;
+      }
       .suenos {
         list-style: none;
         padding: 0;
       }
-      .suenos li {
-        padding: 14px;
+      .suenos button {
+        width: 100%;
         margin-bottom: 10px;
-        background: #ffe6f2;
+        padding: 15px;
+        font: inherit;
+        color: #6b2a4f;
+        cursor: pointer;
+        border: 1px solid #d9c4f0;
         border-radius: 16px;
+        background: #f7efff;
+        transition: 0.4s;
+      }
+      .suenos button.encendido {
+        color: #fff;
+        background: linear-gradient(120deg, #7b4bb7, #d63384);
+        box-shadow: 0 0 18px #ff9ecb;
+        transform: scale(1.03);
+      }
+      .opcion[data-ir="espejo"] {
+        background: #e6f4ff;
+      }
+      .opcion[data-ir="frasco"] {
+        background: #fff6c9;
+      }
+      .opcion[data-ir="suenos"] {
+        background: #f0e4ff;
+      }
+      .opcion {
+        transition: transform 0.25s;
+      }
+      .opcion:not(:disabled):hover {
+        transform: translateY(-6px) rotate(-2deg);
+      }
+      @keyframes brillo {
+        to {
+          background-position: -250% 0;
+        }
+      }
+      @keyframes agitar {
+        25% {
+          rotate: -9deg;
+        }
+        75% {
+          rotate: 9deg;
+        }
+      }
+      .reloj {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .reloj div {
+        padding: 18px 8px;
+        border-radius: 20px;
+        color: #fff;
+        background: linear-gradient(160deg, #ff7ab6, #9b59c6);
+        box-shadow: 0 10px 22px rgba(150, 30, 110, 0.3);
+      }
+      .reloj b {
+        display: block;
+        font:
+          600 2.6rem/1.2 "Playfair Display",
+          Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .corazon-dias {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: 280px;
+      }
+      .corazon-dias span {
+        font-size: 19rem;
+        line-height: 1;
+        color: #ff5fa2;
+        filter: drop-shadow(0 0 28px #ff9ecb);
+        animation: latir 1.3s ease-in-out infinite;
+      }
+      .corazon-dias p {
+        position: absolute;
+        top: 30%;
+        margin: 0;
+        color: #fff;
+        font:
+          700 1.15rem "Dancing Script",
+          cursive;
+      }
+      .corazon-dias b {
+        display: block;
+        font:
+          600 3.3rem/1 "Playfair Display",
+          Georgia,
+          serif;
+      }
+      h2 {
+        margin: 1.6em 0 0.6em;
+        font:
+          italic 600 1.5rem "Playfair Display",
+          Georgia,
+          serif;
+        color: #a3206a;
+      }
+      .datos,
+      .hitos {
+        list-style: none;
+        padding: 0;
+      }
+      .datos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+      }
+      .datos li {
+        padding: 16px 10px;
+        border-radius: 18px;
+        background: #fff6c9;
+        border: 1px solid #e8b04b;
+      }
+      .datos b {
+        display: block;
+        font-size: 1.7rem;
+        color: #c2257a;
+      }
+      .hitos li {
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 16px;
+        background: #f0e4ff;
+      }
+      .hitos li.logrado {
+        color: #fff;
+        background: linear-gradient(120deg, #7b4bb7, #d63384);
+      }
+      @keyframes latir {
+        15% {
+          transform: scale(1.08);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.05);
+        }
       }
     </style>
     <noscript
@@ -370,17 +643,53 @@
             <button type="button" class="opcion" data-ir="suenos">
               <span>🌟</span>Nuestros sueños
             </button>
+            <button type="button" class="opcion" data-ir="tiempo">
+              <span>⏳</span>Nuestro tiempo
+            </button>
             <button type="button" class="opcion" disabled>
               <span>📸</span>Nosotros (pronto)
             </button>
           </nav>
         </div>
       </section>
+      <section id="v-tiempo" class="vista" hidden>
+        <button type="button" class="volver" data-ir="menu">
+          ← Nuestro rincón
+        </button>
+        <div class="tarjeta-carta centrado">
+          <h1>Nuestro tiempo</h1>
+          <p>Llevamos compartiendo…</p>
+          <p id="desde" class="pista"></p>
+          <div class="corazon-dias">
+            <span>&#9829;</span>
+            <p><b id="grande">0</b>días juntos</p>
+          </div>
+          <div class="reloj">
+            <div><b id="dias">0</b>días</div>
+            <div><b id="horas">0</b>horas</div>
+            <div><b id="minutos">0</b>minutos</div>
+            <div><b id="segundos">0</b>segundos</div>
+          </div>
+          <h2>Próxima meta</h2>
+          <div class="barra"><span id="meta-barra"></span></div>
+          <p id="meta" class="pista"></p>
+          <h2>En este tiempo…</h2>
+          <ul id="datos" class="datos"></ul>
+          <h2>Lo que viene</h2>
+          <ul id="hitos" class="hitos"></ul>
+          <p class="resultado">…y los que faltan, flaquita. 💗</p>
+        </div>
+      </section>
       <section id="v-carta" class="vista" hidden>
         <button type="button" class="volver" data-ir="menu">
           ← Nuestro rincón
         </button>
-        <article class="tarjeta-carta">
+        <button type="button" id="sobre" class="sobre">
+          <span class="solapa"></span><span class="lacre">&#9829;</span
+          ><span class="para">Para mi flaquita</span>
+        </button>
+        <p id="pista-sobre" class="pista">Toca el sobre</p>
+        <article class="tarjeta-carta" id="hoja" hidden>
           <span class="etiqueta">Carta especial</span>
           <h1>Para Alison</h1>
           <div class="texto-carta">
@@ -470,12 +779,13 @@
           <button
             type="button"
             id="espejo"
-            class="espejo"
+            class="marco"
             aria-label="Preguntar al espejo"
           >
-            🪞
+            <span id="respuesta" class="reflejo" aria-live="polite"
+              >Tócame 👑</span
+            >
           </button>
-          <p id="respuesta" class="resultado" aria-live="polite"></p>
         </div>
       </section>
       <section id="v-frasco" class="vista" hidden>
@@ -488,12 +798,16 @@
           <button
             type="button"
             id="frasco"
-            class="espejo"
+            class="frasco"
             aria-label="Sacar un motivo"
           >
-            🫙
+            <span class="tapa"></span
+            ><span id="corazones" class="vidrio"></span>
           </button>
-          <p id="motivo" class="resultado" aria-live="polite"></p>
+          <p id="cuantos" class="pista"></p>
+          <p id="motivo" class="papelito" aria-live="polite">
+            Aquí aparecerá tu papelito
+          </p>
         </div>
       </section>
       <section id="v-suenos" class="vista" hidden>
@@ -502,8 +816,10 @@
         </button>
         <div class="tarjeta-carta centrado">
           <h1>Nuestros sueños</h1>
-          <p>Poco a poco, flaca.</p>
+          <p>Poco a poco, flaca. Toca cada sueño para encender su estrella.</p>
+          <div class="barra"><span id="avance"></span></div>
           <ul id="suenos" class="suenos"></ul>
+          <p id="logro" class="resultado" aria-live="polite"></p>
         </div>
       </section>
 
@@ -572,6 +888,8 @@
     </script>
     <script>
       // ===== CAMBIA AQUÍ LOS TEXTOS CUANDO QUIERAS =====
+      // Fecha de inicio del contador (año-mes-díaThora, hora de Colombia)
+      const INICIO = new Date("2026-10-22T00:00:00-05:00");
       const RESPUESTAS = [
         "Hermosa, como siempre.",
         "Usted siempre, SIEMPRE está hermosa.",
@@ -627,13 +945,105 @@
         destino.textContent =
           posibles[Math.floor(Math.random() * posibles.length)];
       }
-      document.getElementById("espejo").onclick = () =>
+      const espejo = document.getElementById("espejo");
+      espejo.onclick = () => {
         alAzar(RESPUESTAS, document.getElementById("respuesta"));
+        const r = espejo.getBoundingClientRect();
+        chispas(r.left + r.width / 2, r.top + r.height / 2, 18);
+      };
+
+      function contar() {
+        let seg = Math.max(0, Math.floor((Date.now() - INICIO) / 1000));
+        const partes = { dias: 86400, horas: 3600, minutos: 60, segundos: 1 };
+        for (const [id, tam] of Object.entries(partes)) {
+          document.getElementById(id).textContent = Math.floor(seg / tam);
+          seg %= tam;
+        }
+      }
+      document.getElementById("desde").textContent =
+        "Desde el " +
+        INICIO.toLocaleDateString("es-CO", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "America/Bogota",
+        });
+      contar();
+
+      // Cifras y metas: se calculan solas a partir de INICIO
+      const DIA = 86400000;
+      const dias = Math.max(0, Math.floor((Date.now() - INICIO) / DIA));
+      document.getElementById("grande").textContent = dias;
+      const HITOS = [
+        [30, "Primer mes"],
+        [100, "100 días"],
+        [182, "Medio año"],
+        [365, "Primer año"],
+        [500, "500 días"],
+        [1000, "1000 días"],
+      ];
+      const fecha = (n) =>
+        new Date(INICIO.getTime() + n * DIA).toLocaleDateString("es-CO", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "America/Bogota",
+        });
+      const i = HITOS.findIndex(([n]) => n > dias);
+      if (i >= 0) {
+        const [n, nombre] = HITOS[i];
+        const antes = i ? HITOS[i - 1][0] : 0;
+        document.getElementById("meta-barra").style.width =
+          ((dias - antes) / (n - antes)) * 100 + "%";
+        document.getElementById("meta").textContent =
+          `Faltan ${n - dias} días para: ${nombre}`;
+      }
+      function item(lista, cifra, texto, clase) {
+        const li = document.createElement("li");
+        if (clase) li.className = clase;
+        if (cifra !== null)
+          li.appendChild(document.createElement("b")).textContent = cifra;
+        li.append(texto);
+        document.getElementById(lista).appendChild(li);
+      }
+      item("datos", dias, "amaneceres compartiendo");
+      item("datos", Math.floor(dias / 7), "semanas de bobadas en la casa");
+      item("datos", dias + "+", "veces diciéndote que estás hermosa");
+      item("datos", "∞", "ganas de seguir contigo");
+      HITOS.forEach(([n, nombre]) =>
+        item(
+          "hitos",
+          null,
+          `${dias >= n ? "💗" : "🔒"} ${nombre} · ${fecha(n)}`,
+          dias >= n ? "logrado" : "",
+        ),
+      );
+
+      setInterval(contar, 1000);
+
+      const sobre = document.getElementById("sobre");
+      sobre.onclick = () => {
+        sobre.classList.add("abierto");
+        setTimeout(() => {
+          sobre.hidden = true;
+          document.getElementById("pista-sobre").hidden = true;
+          document.getElementById("hoja").hidden = false;
+        }, 700);
+      };
+
       // El frasco no repite; al vaciarse deja un último mensaje
       const FINAL =
         "Se acabaron los papelitos, flaquita, pero no los motivos. El que falta lo descubro mañana, cuando vuelva a verte. 💗";
+      const frasco = document.getElementById("frasco");
       let quedan = [...MOTIVOS];
-      document.getElementById("frasco").onclick = () => {
+      function pintarFrasco() {
+        document.getElementById("corazones").innerHTML =
+          "<span>♥</span>".repeat(quedan.length);
+        document.getElementById("cuantos").textContent =
+          "Papelitos en el frasco: " + quedan.length;
+      }
+      pintarFrasco();
+      frasco.onclick = () => {
         const destino = document.getElementById("motivo");
         if (quedan.length) {
           destino.textContent = quedan.splice(
@@ -643,13 +1053,51 @@
         } else {
           destino.textContent = FINAL;
           quedan = [...MOTIVOS];
+          chispas(innerWidth / 2, innerHeight / 2, 50);
         }
+        pintarFrasco();
+        frasco.classList.remove("agitar");
+        void frasco.offsetWidth;
+        frasco.classList.add("agitar");
       };
+
       SUENOS.forEach((texto) => {
         const li = document.createElement("li");
-        li.textContent = texto;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = texto;
+        b.onclick = (e) => {
+          b.classList.toggle("encendido");
+          const n = document.querySelectorAll(".encendido").length;
+          document.getElementById("avance").style.width =
+            (n / SUENOS.length) * 100 + "%";
+          document.getElementById("logro").textContent =
+            n === SUENOS.length
+              ? "Todas encendidas. Ahora a cumplirlas juntos, flaca. 💗"
+              : "";
+          if (b.classList.contains("encendido"))
+            chispas(e.clientX, e.clientY, 12);
+        };
+        li.appendChild(b);
         document.getElementById("suenos").appendChild(li);
       });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      // Aviso por correo cuando alguien abre la página
+      (function () {
+        if (location.search.includes("yo")) {
+          localStorage.setItem("soyYo", "si");
+        }
+        if (localStorage.getItem("soyYo") || !window.emailjs) return;
+        emailjs.init("M6mOgrYVdVhsuHy0E");
+        emailjs
+          .send("service_ntxn8fx", "template_cx4c8tr", {
+            carta: "carta-solitaria (la carta de mi pareja)",
+            fecha: new Date().toLocaleString("es-CO"),
+          })
+          .catch((error) => console.log("No se envió el aviso:", error));
+      })();
     </script>
   </body>
 </html>
