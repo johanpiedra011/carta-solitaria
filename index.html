@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff9ecb" />
+    <title>Nuestro rincón</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body.tema-princesa {
+        margin: 0;
+        min-height: 100vh;
+        padding: 32px 16px 120px;
+        overflow-x: hidden;
+        font-family: "Lora", Georgia, serif;
+        color: #6b2a4f;
+        background: radial-gradient(
+            ellipse at 50% 0%,
+            #ffe3f1 0%,
+            #ffb6d9 50%,
+            #d9a7f0 100%
+          )
+          fixed;
+      }
+      #cielo span {
+        position: fixed;
+        z-index: 0;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 8px 2px #fff;
+        pointer-events: none;
+        animation: titilar ease-in-out infinite alternate;
+      }
+      .luna {
+        position: fixed;
+        top: 6vh;
+        right: 7vw;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        box-shadow: -18px 12px 0 0 #fff;
+        transform: rotate(-12deg);
+        filter: drop-shadow(0 0 18px #fff);
+        pointer-events: none;
+      }
+      .contenedor-carta {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .enlace-volver {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: #8a2463;
+        text-decoration: none;
+      }
+      .tarjeta-carta {
+        padding: clamp(32px, 7vw, 64px) clamp(22px, 7vw, 68px);
+        border-radius: 200px 200px 24px 24px;
+        border: 3px double #e8b04b;
+        background: rgba(255, 249, 252, 0.93);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 60px rgba(214, 51, 132, 0.35);
+      }
+      .tarjeta-carta::before {
+        content: "\265B";
+        display: block;
+        text-align: center;
+        font-size: 3.4rem;
+        color: #e8a93a;
+        text-shadow: 0 0 18px #ffd97a;
+      }
+      .etiqueta {
+        display: block;
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: #a65bb5;
+      }
+      h1 {
+        text-align: center;
+        margin: 0.3em 0 0.2em;
+        font:
+          600 clamp(2.1rem, 8vw, 3.2rem)/1.2 "Playfair Display",
+          Georgia,
+          serif;
+        color: #d63384;
+      }
+      h1::after {
+        content: "\2726  \2727  \2726";
+        white-space: pre;
+        display: block;
+        font-size: 1rem;
+        color: #c77ddb;
+        margin: 0.8em 0;
+      }
+      .saludo {
+        font:
+          700 2.1rem "Dancing Script",
+          cursive;
+        color: #c2257a;
+      }
+      .texto-carta p {
+        font-size: clamp(1.02rem, 2.6vw, 1.13rem);
+        line-height: 1.95;
+        margin: 0 0 1.5em;
+      }
+      .texto-carta p:first-child::first-letter {
+        float: left;
+        font:
+          600 3.7em/0.9 "Playfair Display",
+          Georgia,
+          serif;
+        padding: 0.06em 0.12em 0 0;
+        color: #d63384;
+      }
+      .frase {
+        color: #c2257a;
+        font-weight: 500;
+      }
+      .texto-carta .promesa {
+        text-align: center;
+        padding: 1.2em 1em;
+        font:
+          italic 600 1.3rem/1.8 "Playfair Display",
+          Georgia,
+          serif;
+        color: #c2257a;
+        background: #ffe6f2;
+        border-radius: 18px;
+      }
+      .texto-carta .cierre {
+        text-align: center;
+        font-style: italic;
+        color: #9b3f8f;
+        margin-top: 2em;
+      }
+      .texto-carta .cierre::before {
+        content: "\2665";
+        display: block;
+        font-size: 1.6rem;
+        font-style: normal;
+      }
+      .despedida {
+        text-align: right;
+        font:
+          700 1.9rem/1.4 "Dancing Script",
+          cursive;
+        color: #d63384;
+        margin-bottom: 0;
+      }
+      .oculto {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      .texto-carta p {
+        transition:
+          opacity 0.9s,
+          transform 0.9s;
+      }
+      .apertura {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        background: radial-gradient(circle, #fff0f7, #ffa9d3 75%);
+        transition:
+          opacity 0.9s,
+          transform 0.9s,
+          visibility 0.9s;
+      }
+      .apertura.fuera {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.25);
+      }
+      .apertura h2 {
+        font:
+          italic 600 2.3rem "Playfair Display",
+          Georgia,
+          serif;
+        color: #b51d70;
+        margin: 0 0 34px;
+      }
+      .sello {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 3px double #fff1c9;
+        cursor: pointer;
+        font-size: 4rem;
+        color: #4a2b08;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #fff0bd,
+          #f0bd57 60%,
+          #b07d22
+        );
+        box-shadow: 0 0 45px rgba(255, 207, 107, 0.7);
+        animation: flotar 2.4s ease-in-out infinite;
+      }
+      .btn-musica {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 5;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        background: #d63384;
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+      .btn-musica[aria-pressed="false"] {
+        opacity: 0.65;
+      }
+      .chispa {
+        position: fixed;
+        z-index: 20;
+        color: #e0368c;
+        pointer-events: none;
+        animation: volar 1s ease-out forwards;
+      }
+      @keyframes titilar {
+        from {
+          opacity: 0.15;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes flotar {
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes volar {
+        to {
+          opacity: 0;
+          transform: translate(var(--x), var(--y)) scale(0.4) rotate(180deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .chispa {
+          display: none;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .centrado {
+        text-align: center;
+      }
+      .rejilla {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .opcion,
+      .volver {
+        font: inherit;
+        color: #8a2463;
+        cursor: pointer;
+        background: #ffe6f2;
+        border: 1px solid #e8b04b;
+        border-radius: 18px;
+      }
+      .opcion {
+        padding: 22px 10px;
+      }
+      .opcion span {
+        display: block;
+        font-size: 2.6rem;
+        margin-bottom: 6px;
+      }
+      .opcion:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .volver {
+        padding: 8px 18px;
+        margin-bottom: 20px;
+      }
+      .espejo {
+        font-size: 6rem;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 6px double #e8b04b;
+        background: radial-gradient(circle at 35% 30%, #fff, #ffc9e3);
+      }
+      .resultado {
+        min-height: 3.6em;
+        font:
+          italic 600 1.35rem/1.6 "Playfair Display",
+          Georgia,
+          serif;
+        color: #c2257a;
+      }
+      .suenos {
+        list-style: none;
+        padding: 0;
+      }
+      .suenos li {
+        padding: 14px;
+        margin-bottom: 10px;
+        background: #ffe6f2;
+        border-radius: 16px;
+      }
+    </style>
+    <noscript
+      ><style>
+        .apertura {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="tema-princesa">
+    <div id="cielo" aria-hidden="true"></div>
+    <div class="luna" aria-hidden="true"></div>
+    <div id="apertura" class="apertura">
+      <h2>Tienes una carta</h2>
+      <button
+        type="button"
+        id="btn-sello"
+        class="sello"
+        aria-label="Abrir carta"
+      >
+        &#9819;
+      </button>
+      <p>Toca la corona para abrir tu carta</p>
+    </div>
+    <main class="contenedor-carta">
+      <section id="v-menu" class="vista">
+        <div class="tarjeta-carta centrado">
+          <h1>Nuestro rincón</h1>
+          <p>¿Por dónde quieres empezar, flaquita?</p>
+          <nav class="rejilla">
+            <button type="button" class="opcion" data-ir="carta">
+              <span>💌</span>Mi carta
+            </button>
+            <button type="button" class="opcion" data-ir="espejo">
+              <span>🪞</span>El espejo mágico
+            </button>
+            <button type="button" class="opcion" data-ir="frasco">
+              <span>🫙</span>Frasco de motivos
+            </button>
+            <button type="button" class="opcion" data-ir="suenos">
+              <span>🌟</span>Nuestros sueños
+            </button>
+            <button type="button" class="opcion" disabled>
+              <span>📸</span>Nosotros (pronto)
+            </button>
+          </nav>
+        </div>
+      </section>
+      <section id="v-carta" class="vista" hidden>
+        <button type="button" class="volver" data-ir="menu">
+          ← Nuestro rincón
+        </button>
+        <article class="tarjeta-carta">
+          <span class="etiqueta">Carta especial</span>
+          <h1>Para Alison</h1>
+          <div class="texto-carta">
+            <p>
+              Hola Flaquita, si te soy sincero, no sé muy bien cómo poner en un
+              pedazo de papel todo lo que me gustaría decirte, también sin que
+              me dé un poquito de pena, diría que hace años no hacia este tipo
+              de cosas, pero bueno flaquita, aquí vamos… Ali, Tan solo quería
+              detenerme a decirte lo que siento. Tan solo quería decirte que
+              convivir contigo y compartir el día a día se ha vuelto de las
+              cosas más bonitas y más tranquilas que me han pasado.
+            </p>
+            <p>
+              Me gusta la rutina que armamos sin darnos cuenta, los buenos
+              momentos, los días pesados y hasta las bobadas de la casa, créeme
+              que con el simple hecho de estar contigo, el simple hecho de poder
+              molestarte y sacarte la rabia, que usted me voltee esos ojos como
+              si le fuera a echar gotas, quizás situaciones tan simples como
+              esas parezcan “bobadas”, pero no flaca, esas “bobadas” para mí,
+              son el motivo de querer estar contigo todos los días, son el
+              motivo de querer sacarte una sonrisa, son el motivo de querer
+              sacar mi mejor versión…..
+            </p>
+            <p>
+              Por otro lado, con respecto a las peleas, me disculpo por ciertos
+              momentos en los que si la e embarrado, de mi parte, voy a trabajar
+              en todos esos pequeños defectos, con el fin de poder mejorar como
+              pareja, con el fin de poder lograr todas nuestras metas poco a
+              poco, porque de eso se trata flaca, de ir construyendo las cosas
+              poco a poco, y créeme que si hacemos las cosas de esta manera, el
+              día que menos pienses….
+              <em class="frase">estaremos en un altar</em>, altar en el cual te
+              pediré que seas mi esposa por el resto de mis días, quizás cuando
+              llegue ese momento, ambos ya cumplimos los sueños de ambos, como
+              por ejemplo ese tatuaje del que tanto me has dicho que me haga o
+              quizás en tu barriguita haya un Johitan a bordo, no se cual sea
+              nuestro destino, pero flaca, Dios sabe que no te miento, cuando
+              digo que daría lo que fuera necesario para que mi destino sea
+              estar con usted por el resto de mi vida.
+            </p>
+            <p>
+              A veces me da risa pensar que, aunque en la actualidad ya
+              convivimos como pareja y quizás nos conocemos en los temas más
+              importantes, como por ejemplos gustos, secretos, defectos, etc….
+              todavía no hemos dado ese paso de ponerle el título oficial. No te
+              lo escribo para hacerte sentir incomoda ni nada por ese estilo,
+              porque ambos sabemos que ya estamos dispuestos a intentar esta
+              aventura, pero no flaquita, no quiero que esa propuesta tan
+              esperada, sea por medio de un papel, espero que cuando llegue el
+              momento, sea algo lindo de recordar, algo que marque, pero para
+              bien.
+            </p>
+            <p>
+              Bueno, creo que me estoy alargando un poco, así que Flaquita
+              hermosa, gracias… gracias por ese cambio de actitud que has tenido
+              en los últimos días, y de mi parte, aquí estaré para lo que
+              necesites, tuviste un día pesado y necesitas desahogarte con
+              alguien, aquí estaré, necesitas a alguien con la que puedas contar
+              para tus cosas, ya sean personales o familiares, pana, aquí
+              estaré. No me vea como una simple pareja flaca, mi sueño es que me
+              veas como esa persona con la que anhelarías pasar el resto de tus
+              días…
+            </p>
+            <p>
+              Y ya para ir culminando esta carta, te diré la frase que todos los
+              días te digo, y no me preocupo de ponerla en una carta, porque de
+              lo que, si estoy seguro, es que sea el día que sea, sea el momento
+              que sea, usted siempre,
+              <em class="frase">SIEMPRE esta hermosa</em>, no me importa cuantos
+              espejos tenga, yo siempre se lo voy a decir flaquita.
+              <em class="frase">Me encantas flaca hermosa</em>, te lo juro por
+              Dios.
+            </p>
+            <p class="cierre">
+              Att: El chico que mas te ama en este mundo….. J
+            </p>
+          </div>
+        </article>
+      </section>
+      <section id="v-espejo" class="vista" hidden>
+        <button type="button" class="volver" data-ir="menu">
+          ← Nuestro rincón
+        </button>
+        <div class="tarjeta-carta centrado">
+          <h1>El espejo mágico</h1>
+          <p>Pregúntale cómo te ves hoy.</p>
+          <button
+            type="button"
+            id="espejo"
+            class="espejo"
+            aria-label="Preguntar al espejo"
+          >
+            🪞
+          </button>
+          <p id="respuesta" class="resultado" aria-live="polite"></p>
+        </div>
+      </section>
+      <section id="v-frasco" class="vista" hidden>
+        <button type="button" class="volver" data-ir="menu">
+          ← Nuestro rincón
+        </button>
+        <div class="tarjeta-carta centrado">
+          <h1>Frasco de motivos</h1>
+          <p>Toca el frasco y saca un motivo.</p>
+          <button
+            type="button"
+            id="frasco"
+            class="espejo"
+            aria-label="Sacar un motivo"
+          >
+            🫙
+          </button>
+          <p id="motivo" class="resultado" aria-live="polite"></p>
+        </div>
+      </section>
+      <section id="v-suenos" class="vista" hidden>
+        <button type="button" class="volver" data-ir="menu">
+          ← Nuestro rincón
+        </button>
+        <div class="tarjeta-carta centrado">
+          <h1>Nuestros sueños</h1>
+          <p>Poco a poco, flaca.</p>
+          <ul id="suenos" class="suenos"></ul>
+        </div>
+      </section>
+
+      <audio id="musica-fondo" src="audio/cancion.mp3" loop></audio>
+      <button
+        type="button"
+        id="btn-musica"
+        class="btn-musica"
+        aria-label="Música"
+        aria-pressed="false"
+      >
+        &#9835;
+      </button>
+    </main>
+    <script>
+      const audio = document.getElementById("musica-fondo");
+      const boton = document.getElementById("btn-musica");
+      audio.onplay = () => boton.setAttribute("aria-pressed", "true");
+      audio.onpause = () => boton.setAttribute("aria-pressed", "false");
+      const sonar = () => audio.play().catch(() => {});
+      boton.onclick = () => (audio.paused ? sonar() : audio.pause());
+
+      for (let i = 0; i < 90; i++) {
+        const e = document.createElement("span");
+        const t = 1 + Math.random() * 2.5 + "px";
+        e.style.cssText = `left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;width:${t};height:${t};animation-duration:${1 + Math.random() * 3}s`;
+        document.getElementById("cielo").appendChild(e);
+      }
+
+      function chispas(x, y, n) {
+        for (let i = 0; i < n; i++) {
+          const c = document.createElement("span");
+          c.className = "chispa";
+          c.textContent = i % 3 ? "✦" : "♥";
+          c.style.left = x + "px";
+          c.style.top = y + "px";
+          c.style.setProperty("--x", (Math.random() - 0.5) * 260 + "px");
+          c.style.setProperty("--y", (Math.random() - 0.5) * 260 + "px");
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 1000);
+        }
+      }
+
+      document.getElementById("btn-sello").onclick = () => {
+        chispas(innerWidth / 2, innerHeight / 2, 40);
+        document.getElementById("apertura").classList.add("fuera");
+        sonar();
+      };
+      document.addEventListener("click", (e) => {
+        if (e.clientX && !e.target.closest("button, a"))
+          chispas(e.clientX, e.clientY, 8);
+      });
+
+      // Cada párrafo aparece al llegar a él
+      if ("IntersectionObserver" in window) {
+        const ver = new IntersectionObserver((lista) =>
+          lista.forEach((x) => {
+            if (x.isIntersecting) x.target.classList.remove("oculto");
+          }),
+        );
+        document.querySelectorAll(".texto-carta p").forEach((p) => {
+          p.classList.add("oculto");
+          ver.observe(p);
+        });
+      }
+    </script>
+    <script>
+      // ===== CAMBIA AQUÍ LOS TEXTOS CUANDO QUIERAS =====
+      const RESPUESTAS = [
+        "Hermosa, como siempre.",
+        "Usted siempre, SIEMPRE está hermosa.",
+        "No importa cuántos espejos tengas: estás hermosa, flaquita.",
+        "Me encantas, flaca hermosa.",
+        "Recién levantada y despeinada, también hermosa.",
+        "Hasta volteando los ojos te ves preciosa.",
+        "El espejo te muestra la cara. Yo veo todo lo demás, y es más bonito todavía.",
+        "Brava conmigo y todo, pero qué hermosa.",
+        "Si te vieras como yo te veo, no volverías a preguntar.",
+        "Con la ropa de la casa y sin arreglarte, usted me sigue encantando.",
+        "Hoy, mañana y cuando tengamos el pelo blanco: hermosa.",
+      ];
+      const MOTIVOS = [
+        "Porque convivir contigo es de las cosas más bonitas que me han pasado.",
+        "Por la rutina que armamos sin darnos cuenta.",
+        "Por cómo volteas los ojos cuando te molesto.",
+        "Porque hasta las bobadas de la casa son mejores contigo.",
+        "Porque me haces querer sacar mi mejor versión.",
+        "Por ese cambio de actitud de los últimos días. Gracias.",
+        "Porque contigo el día a día se siente tranquilo.",
+        "Porque hasta los días pesados pesan menos si al final estás tú.",
+        "Porque tu sonrisa es mi premio favorito.",
+        "Porque no necesito un plan especial: contigo en la casa ya es un buen día.",
+        "Porque conoces mis defectos y aquí sigues.",
+        "Porque cuando pienso en el futuro, siempre apareces tú.",
+        "Porque llegaste a ser mi compañía, mi pana y mi flaquita, todo en una sola.",
+        "Porque te elegiría otra vez, incluso en los días de pelea.",
+      ];
+      const SUENOS = [
+        "🎯 Lograr todas nuestras metas, poco a poco",
+        "💪 Mejorar como pareja y aprender a pelear menos",
+        "☕ Que nunca se nos acaben las bobadas de la casa",
+        "🏡 Construir un hogar donde siempre queramos estar",
+        "🖋️ Ese tatuaje del que tanto me hablas",
+        "👶 Quizás un Johitan a bordo",
+        "💍 Llegar juntos a un altar",
+        "👵 Llegar a viejitos y que me sigas volteando los ojos",
+      ];
+
+      document.querySelectorAll("[data-ir]").forEach((b) => {
+        b.onclick = () => {
+          document
+            .querySelectorAll(".vista")
+            .forEach((v) => (v.hidden = v.id !== "v-" + b.dataset.ir));
+          scrollTo(0, 0);
+        };
+      });
+
+      // Saca un texto al azar sin repetir el anterior
+      function alAzar(lista, destino) {
+        const posibles = lista.filter((t) => t !== destino.textContent);
+        destino.textContent =
+          posibles[Math.floor(Math.random() * posibles.length)];
+      }
+      document.getElementById("espejo").onclick = () =>
+        alAzar(RESPUESTAS, document.getElementById("respuesta"));
+      // El frasco no repite; al vaciarse deja un último mensaje
+      const FINAL =
+        "Se acabaron los papelitos, flaquita, pero no los motivos. El que falta lo descubro mañana, cuando vuelva a verte. 💗";
+      let quedan = [...MOTIVOS];
+      document.getElementById("frasco").onclick = () => {
+        const destino = document.getElementById("motivo");
+        if (quedan.length) {
+          destino.textContent = quedan.splice(
+            Math.floor(Math.random() * quedan.length),
+            1,
+          )[0];
+        } else {
+          destino.textContent = FINAL;
+          quedan = [...MOTIVOS];
+        }
+      };
+      SUENOS.forEach((texto) => {
+        const li = document.createElement("li");
+        li.textContent = texto;
+        document.getElementById("suenos").appendChild(li);
+      });
+    </script>
+  </body>
+</html>
